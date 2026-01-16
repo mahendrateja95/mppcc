@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  mppcc-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mppcc-frontend
+    ports:
+      - "${DOCKER_PORT:-5006}:80"
+    environment:
+      - REACT_APP_API_URL=${REACT_APP_API_URL:-}
+      - REACT_APP_ENVIRONMENT=${REACT_APP_ENVIRONMENT:-production}
+      - REACT_APP_ENABLE_VISUAL_EDITS=${REACT_APP_ENABLE_VISUAL_EDITS:-false}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - mppcc-network
+
+networks:
+  mppcc-network:
+    driver: bridge
+

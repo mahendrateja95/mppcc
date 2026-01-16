@@ -95,7 +95,7 @@ const Layout = ({ children }) => {
             <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 lg:gap-8 text-center sm:text-left">
               <div className="relative group">
                 <img 
-                  src="/Logo.png" 
+                  src="/logo.png" 
                   alt="MPPCB Logo" 
                   className="h-8 sm:h-12 lg:h-16 w-8 sm:w-12 lg:w-16 object-contain transition-transform duration-200 group-hover:scale-105"
                 />
